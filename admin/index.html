@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fancy Furniture · Admin</title><link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f4f0;--white:#fff;--stone:#ebe7e0;--hi:#fbfaf8;--ink:#15171a;--on:#fff;--mut:#6c6f73;--sage:#6f8a78;--line:#e3dfd8;--red:#c2412d;--ok:#1f8a4c;--or:#f07b16;--bl:#1d3a8f;--wa:#1faa59}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1011;--white:#16191b;--stone:#23272a;--hi:#3a4045;--ink:#eef0ec;--on:#101214;--mut:#9ba1a3;--sage:#93b5a0;--line:#272c2f;--red:#ef7a64;--ok:#5fcf8f;--or:#ff9a45;--bl:#7f9cf0;--wa:#4fd68a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Outfit,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.1}
+.top{display:flex;align-items:center;gap:12px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);background:var(--white);position:sticky;top:0;z-index:5}
+.top .lw{height:46px;width:auto;display:block;margin-right:auto}.top .lw-d{display:none}:root[data-theme=dark] .top .lw-l{display:none}:root[data-theme=dark] .top .lw-d{display:block}
+.top a{color:var(--mut);font-size:14.5px}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 90px}
+.cardx{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3.5vw,28px)}
+label{display:block;font-size:14px;color:var(--mut);margin:14px 0 6px}
+input,select,textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:0 14px;font:400 16px Outfit,sans-serif}
+textarea{padding:12px 14px;min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;cursor:pointer;font:500 15.5px Outfit,sans-serif;background:var(--ink);color:var(--on);text-decoration:none}
+.btn:disabled{opacity:.5;cursor:default}.btn.ol{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.btn.wide{width:100%}.btn.red{background:var(--red);color:#fff}
+.link{background:none;border:0;color:var(--sage);font:500 15px Outfit,sans-serif;cursor:pointer;padding:10px 0;min-height:44px}
+.msg{margin-top:12px;font-size:15px;min-height:1.5em}.msg.err{color:var(--red)}.msg.ok{color:var(--ok)}
+.tg{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer;font-size:18px;flex:none}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+/* tabs */
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 22px;padding:0 16px}
+.nav button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:500 15px Outfit,sans-serif;cursor:pointer}
+.nav button[aria-selected=true]{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.head h1{font-size:clamp(28px,5vw,40px)}.head p{margin:6px 0 0;color:var(--mut)}
+/* dashboard */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.kpi{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.kpi b{display:block;font:400 clamp(32px,5vw,44px)/1 Marcellus,serif;margin-bottom:6px}.kpi span{color:var(--mut);font-size:14.5px}
+.kpi.hl{background:var(--ink);color:var(--on);border-color:var(--ink)}.kpi.hl span{color:inherit;opacity:.75}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin-top:12px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.bars{display:flex;align-items:end;gap:5px;height:150px;margin-top:18px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:end;height:100%;gap:2px}
+.bars i{display:block;border-radius:5px 5px 2px 2px;min-height:2px}.bars .w{background:var(--wa)}.bars .c{background:var(--bl)}
+.bx{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-top:6px}
+.lg{display:flex;gap:16px;font-size:13.5px;color:var(--mut);margin-top:10px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.top5{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.top5 li{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center}
+.th{width:54px;height:54px;border-radius:12px;background:radial-gradient(ellipse at 50% 30%,var(--hi),var(--stone));position:relative;overflow:hidden;flex:none}.th img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain}
+.top5 b{font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top5 small{color:var(--mut)}.top5 em{font-style:normal;font-weight:600}
+/* products */
+.tools{display:grid;grid-template-columns:minmax(0,1fr) 190px 190px;gap:10px;margin-bottom:14px}
+@media(max-width:700px){.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tools input{grid-column:1/-1}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.pc{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:10px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:2px}
+.pc:hover{border-color:var(--sage)}
+.pc .pv{aspect-ratio:4/3;border-radius:14px;background:radial-gradient(ellipse at 50% 30%,var(--hi),var(--stone));display:grid;place-items:center;position:relative;margin-bottom:8px}
+.pc .pv img{position:absolute;left:7%;top:8%;width:86%;height:84%;object-fit:contain}
+.pc.off .pv img{opacity:.35;filter:grayscale(1)}
+.pc b{font-weight:500;line-height:1.3}.pc small{color:var(--mut);font-size:13.5px}
+.pc .pr{font-weight:600;margin-top:4px}.pc .pr.no{font-weight:400;color:var(--mut);font-size:14px}
+.tags{position:absolute;top:8px;left:8px;display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tag.p{background:var(--or);color:#fff}.tag.h{background:var(--ink);color:var(--on)}.tag.n{background:var(--bl);color:#fff}
+.more{text-align:center;margin-top:18px}
+.empty{color:var(--mut);text-align:center;padding:30px 0;grid-column:1/-1}
+/* edit drawer */
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:end center;z-index:20}
+.dlg.open{display:grid}
+.sheet{background:var(--white);width:min(100%,620px);max-height:94vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px clamp(16px,4vw,28px) 24px}
+@media(min-width:700px){.dlg{place-items:center}.sheet{border-radius:24px}}
+.ed{display:grid;grid-template-columns:160px minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:520px){.ed{grid-template-columns:minmax(0,1fr)}.ed .th{width:100%;height:180px}}
+.ed .th{width:160px;height:160px;border-radius:18px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.sw:first-of-type{margin-top:16px}.sw span small{display:block;color:var(--mut);font-size:13.5px}
+.sw input{appearance:none;width:52px;height:30px;min-height:0;border-radius:99px;background:var(--line);border:0;padding:0;position:relative;cursor:pointer;flex:none;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw input:checked{background:var(--ok)}.sw input:checked::after{transform:translateX(22px)}
+.pch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:6px}
+.pch label{margin:0;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:14px;cursor:pointer;color:var(--ink);font-size:15px;background:var(--bg)}
+.pch input{width:20px;height:20px;min-height:0;accent-color:var(--ink);flex:none}.pch label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:18px}
+/* upload */
+.drop{display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:22px;padding:34px 18px;cursor:pointer;background:radial-gradient(ellipse at 50% 30%,var(--hi),var(--stone));transition:border-color .2s;margin:0}
+.drop.over{border-color:var(--sage)}.drop svg{width:44px;height:44px;color:var(--sage)}.drop b{display:block;font-size:18px;margin-top:8px;color:var(--ink)}.drop span{color:var(--mut);font-size:14.5px}
+.q{display:grid;gap:12px;margin-top:16px}
+.item{display:grid;grid-template-columns:100px minmax(0,1fr);gap:14px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:12px}
+.item .th{width:100px;height:100px}
+@media(max-width:560px){.item{grid-template-columns:minmax(0,1fr)}.item .th{width:100%;height:170px}}
+.item .lb{display:block;font-size:13px;color:var(--mut);margin:0 0 4px}
+.item input,.item select{min-height:44px;margin-bottom:8px;background:var(--white)}
+.st{font-size:14px;color:var(--mut)}.st.ok{color:var(--ok)}.st.err{color:var(--red)}
+.chk{display:flex;align-items:center;gap:10px;margin:16px 0 0;font-size:15.5px;cursor:pointer;color:var(--ink)}.chk input{width:22px;height:22px;min-height:0}
+.x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer;margin-left:auto}
+.note{font-size:13.5px;color:var(--mut);margin:10px 0 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--ink);color:var(--on);padding:12px 20px;border-radius:99px;font-size:15px;transition:.3s;z-index:30;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><img class="lw lw-l" src="../img/logo.png" alt="Fancy Furniture" width="640" height="327"><img class="lw lw-d" src="../img/logo-light.png" alt="Fancy Furniture" width="640" height="327">
+  <a href="../" target="_blank" rel="noopener">View website ↗</a><button class="tg" id="tg" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></div>
+<main>
+
+<section id="auth" class="cardx" style="max-width:520px;margin:30px auto" hidden>
+  <h1 style="font-size:34px">Shop owner login</h1>
+  <p style="color:var(--mut);margin:8px 0 0" id="atext">Sign in to manage your website.</p>
+  <form id="af">
+    <label for="em">Email</label><input id="em" type="email" autocomplete="email" required>
+    <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" minlength="6" required>
+    <button class="btn wide" style="margin-top:20px" id="ab">Sign in</button>
+  </form>
+  <div class="row" style="justify-content:space-between"><button class="link" id="mode">First time? Create your password</button><button class="link" id="forgot">Forgot password?</button></div>
+  <div class="msg" id="am" role="status"></div>
+</section>
+
+<section id="no" class="cardx" style="max-width:520px;margin:30px auto" hidden><h1 style="font-size:30px">This account can't manage the website</h1><p style="color:var(--mut)">Please sign in with the shop owner's email.</p><button class="btn" id="out2">Sign out</button></section>
+
+<section id="app" hidden>
+  <div class="row" style="justify-content:space-between;margin-bottom:14px"><p style="margin:0;color:var(--mut)" id="hello">Welcome back</p><button class="link" id="out">Sign out</button></div>
+  <div class="nav" role="tablist">
+    <button role="tab" data-v="dash" aria-selected="true">Dashboard</button>
+    <button role="tab" data-v="prod" aria-selected="false">Products</button>
+    <button role="tab" data-v="add" aria-selected="false">Add photos</button>
+    <button role="tab" data-v="shop" aria-selected="false">Shop details</button>
+  </div>
+
+  <!-- dashboard -->
+  <div data-p="dash">
+    <div class="head"><div><h1>Your website at a glance</h1><p>Customer taps on WhatsApp and Call buttons, last 30 days.</p></div></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="two">
+      <div class="cardx"><h3 style="font-size:22px">Enquiries per day</h3><div class="bars" id="bars"></div><div class="bx"><span id="bx0"></span><span>Today</span></div><div class="lg"><span><i style="background:var(--wa)"></i>WhatsApp</span><span><i style="background:var(--bl)"></i>Call</span></div></div>
+      <div class="cardx"><h3 style="font-size:22px">Most asked-about pieces</h3><ul class="top5" id="top5"></ul></div>
+    </div>
+  </div>
+
+  <!-- products -->
+  <div data-p="prod" hidden>
+    <div class="head"><div><h1>Products</h1><p>Tap a piece to change its name, price or category, hide it, or make it a showroom pick.</p></div></div>
+    <div class="tools">
+      <input id="ps" type="search" placeholder="Search by name or code, e.g. FF-089" aria-label="Search products">
+      <select id="pc" aria-label="Category"></select>
+      <select id="pf" aria-label="Show">
+        <option value="all">All pieces</option><option value="on">On website</option><option value="off">Hidden</option><option value="pick">Showroom picks</option><option value="price">With price</option><option value="noprice">Without price</option><option value="new">Added by you</option>
+      </select>
+    </div>
+    <div class="grid" id="plist"></div>
+    <div class="more"><button class="btn ol" id="pmore" hidden></button></div>
+  </div>
+
+  <!-- add photos -->
+  <div data-p="add" hidden>
+    <div class="head"><div><h1>Add a photo</h1><p>One photo for one piece. It goes straight onto your website in the category you choose.</p></div></div>
+    <div class="cardx">
+      <label class="drop" id="drop" for="file"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>Tap to choose a photo</b><span>or drag it here · one photo per piece</span></div></label>
+      <input id="file" type="file" accept="image/*" hidden>
+      <label class="chk"><input type="checkbox" id="rb" checked> Remove background automatically (clean, premium look)</label>
+      <div class="q" id="q"></div>
+      <button class="btn wide" id="up" style="margin-top:16px" hidden>Upload to website</button>
+      <div class="msg" id="um" role="status"></div>
+      <p class="note" id="cap"></p>
+    </div>
+  </div>
+
+  <!-- shop details -->
+  <div data-p="shop" hidden>
+    <div class="head"><div><h1>Shop details</h1><p>These show on your website: the top banner, the footer, and every Call and WhatsApp button.</p></div></div>
+    <form class="cardx" id="sf" style="max-width:720px">
+      <label for="s_announcement">Top banner text</label><input id="s_announcement" maxlength="140">
+      <div class="g2">
+        <div><label for="s_phone">Phone (Call buttons)</label><input id="s_phone" inputmode="tel" maxlength="20" placeholder="+91 96682 52231"></div>
+        <div><label for="s_whatsapp">WhatsApp number</label><input id="s_whatsapp" inputmode="tel" maxlength="20" placeholder="96682 52231"></div>
+      </div>
+      <label for="s_email">Email</label><input id="s_email" type="email" maxlength="120">
+      <label for="s_address">Shop address</label><textarea id="s_address" maxlength="300"></textarea>
+      <div class="g2">
+        <div><label for="s_days">Open days</label><input id="s_days" maxlength="60" placeholder="Monday – Sunday"></div>
+        <div><label for="s_hours">Opening hours</label><input id="s_hours" maxlength="60" placeholder="10:00 AM – 9:00 PM"></div>
+      </div>
+      <button class="btn" style="margin-top:20px" id="sb">Save shop details</button>
+      <div class="msg" id="sm" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="sheet">
+  <div class="ed"><div class="th" id="dimg"></div><div>
+    <small style="color:var(--mut)" id="dcode"></small>
+    <h2 style="font-size:26px;margin-top:2px" id="dt">Edit piece</h2>
+    <label for="dn">Name on website</label><input id="dn" maxlength="120">
+    <label for="dc">Category</label><input id="dc" list="cats" maxlength="60"><datalist id="cats"></datalist>
+    <label>Price on website</label><div class="pch" role="radiogroup"><label><input type="radio" name="dpm" value="show" id="dpshow"> Show price</label><label><input type="radio" name="dpm" value="ask" id="dpask"> Ask price on WhatsApp</label></div>
+    <div class="g2" id="dpf"><div><label for="dp">Price (₹)</label><input id="dp" inputmode="numeric" placeholder="e.g. 45000"></div><div><label for="dm">MRP (₹, optional)</label><input id="dm" inputmode="numeric" placeholder="Shown crossed out"></div></div>
+  </div></div>
+  <label class="sw"><span>Show on website<small>Turn off to hide this piece without deleting it.</small></span><input type="checkbox" id="don"></label>
+  <label class="sw"><span>Showroom pick<small>Featured at the top of the homepage.</small></span><input type="checkbox" id="dpk"></label>
+  <div class="msg" id="dmsg" role="status"></div>
+  <div class="acts"><div class="row"><button class="link" id="dreset" type="button">Undo my changes</button><button class="link" id="ddel" type="button" style="color:var(--red)" hidden>Delete photo</button></div>
+    <div class="row"><button class="btn ol" id="dcancel" type="button">Cancel</button><button class="btn" id="dsave" type="button">Save</button></div></div>
+</div></div>
+
+<div class="dlg" id="conf" role="dialog" aria-modal="true"><div class="sheet" style="max-width:420px"><h2 style="font-size:26px">Delete this photo?</h2><p style="color:var(--mut)" id="ctext"></p><div class="row" style="justify-content:end"><button class="btn ol" id="cno">Keep it</button><button class="btn red" id="cyes">Delete</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../products.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const root=document.documentElement;let sv=null;try{sv=localStorage.getItem('ff-theme')}catch(e){}
+root.dataset.theme=sv||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+$('tg').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('ff-theme',root.dataset.theme)}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
+const sb=supabase.createClient('https://cqrtvuspfbwkefpheknj.supabase.co','sb_publishable_V46Gk7sV7kRLr8J2hBXRIA_QBpi2H7l');
+const say=(el,t,c='')=>{el.textContent=t;el.className='msg '+c};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)};
+const CATS=['L-shape sofas','Sofa sets','Sofa cum beds','Recliners','Accent chairs','Dining chairs','Executive chairs','Mesh chairs','Beds','Diwans','Dining tables','Wardrobes','New arrivals'];
+const MAXPH=400;
+
+/* ---------- login (unchanged flow) ---------- */
+let signup=false;
+$('mode').onclick=()=>{signup=!signup;$('ab').textContent=signup?'Create my password':'Sign in';$('mode').textContent=signup?'Already have a password? Sign in':'First time? Create your password';$('atext').textContent=signup?'Use the shop owner email and choose a password (at least 6 characters).':'Sign in to manage your website.';$('pw').autocomplete=signup?'new-password':'current-password';say($('am'),'')};
+$('af').onsubmit=async e=>{e.preventDefault();const email=$('em').value.trim(),password=$('pw').value;$('ab').disabled=true;say($('am'),signup?'Creating your account…':'Signing in…');
+  try{
+    if(signup){const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0]}});if(error)throw error;
+      if(!data.session){say($('am'),'Almost done. Open the email we just sent and tap the link to confirm, then sign in here.','ok');$('ab').disabled=false;return}}
+    else{const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error}
+    await show();
+  }catch(err){say($('am'),/invalid login/i.test(err.message)?'Email or password is wrong. Try again, or tap "Forgot password?".':/not confirmed/i.test(err.message)?'Please confirm your email first (check your inbox), then sign in.':err.message,'err')}
+  $('ab').disabled=false};
+$('forgot').onclick=async()=>{const email=$('em').value.trim();if(!email){say($('am'),'Type your email above first, then tap "Forgot password?".','err');return}
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.href.split('#')[0]});say($('am'),error?error.message:'We sent a password reset link to '+email+'.',error?'err':'ok')};
+const out=async()=>{await sb.auth.signOut();show()};$('out').onclick=out;$('out2').onclick=out;
+sb.auth.onAuthStateChange(async(ev)=>{if(ev==="PASSWORD_RECOVERY"){
+  $('auth').hidden=false;$('app').hidden=true;$('atext').textContent='Choose a new password, then tap Save.';$('em').previousElementSibling.hidden=true;$('em').hidden=true;$('em').required=false;$('ab').textContent='Save new password';$('mode').hidden=true;$('forgot').hidden=true;
+  $('af').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:$('pw').value});if(error)say($('am'),error.message,'err');else{say($('am'),'Password saved.','ok');setTimeout(()=>location.replace(location.href.split('#')[0]),800)}}}});
+async function show(){const {data:{session}}=await sb.auth.getSession();
+  $('auth').hidden=!!session;$('app').hidden=true;$('no').hidden=true;if(!session)return;
+  const {data}=await sb.from('ff_admins').select('email').limit(1);
+  if(data&&data.length){$('app').hidden=false;$('hello').textContent='Signed in as '+session.user.email;await loadAll();go(location.hash.slice(1)||'dash')}else $('no').hidden=false}
+
+/* ---------- tabs ---------- */
+const go=v=>{if(!document.querySelector(`[data-p="${v}"]`))v='dash';document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==v);document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)};
+document.querySelector('.nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+/* ---------- data ---------- */
+const pad=n=>String(n).padStart(3,'0');
+const BASE=[...(window.FF_SP||[]).map(([k,name,ns])=>({key:'f'+pad(ns[0]),code:'FF-'+pad(ns[0]),img:`../img/f${pad(ns[0])}s.webp`,name,k})),
+  ...Object.entries(window.FF_N||{}).map(([i,name])=>({key:String(i),code:'FF-C'+String(i).padStart(2,'0'),img:`../img/c${String(i).padStart(2,'0')}.webp`,name,k:['22','24','25'].includes(String(i))?'Mesh chairs':'Executive chairs'}))];
+let PH=[],OV={},CL=[],ALL=[];
+async function loadAll(){
+  const since=new Date(Date.now()-30*864e5).toISOString();
+  const [a,b,c,d]=await Promise.all([
+    sb.from('ff_photos').select('id,name,category,image_url,path,created_at').order('created_at',{ascending:false}),
+    sb.from('ff_products').select('*'),
+    sb.from('ff_clicks').select('product,kind,created_at').gte('created_at',since).order('created_at',{ascending:false}).limit(5000),
+    sb.from('ff_settings').select('key,value')]);
+  PH=a.data||[];OV={};(b.data||[]).forEach(o=>OV[o.key]=o);CL=c.data||[];
+  (d.data||[]).forEach(x=>{const el=$('s_'+x.key);if(el)el.value=x.value||''});
+  build();drawDash();drawProd();capNote()}
+function build(){
+  const U=PH.map(p=>({key:'u'+p.id,code:'FF-U'+p.id,img:p.image_url,name:p.name||'Showroom piece',k:p.category||'New arrivals',u:p}));
+  ALL=[...U,...BASE].map(x=>{const o=OV[x.key]||{};return{...x,oname:x.name,ok:x.k,name:o.name||x.name,k:o.category||x.k,price:o.price||0,mrp:o.mrp||0,hidden:!!o.hidden,pick:!!o.pick,ov:!!OV[x.key]}});
+  const cs=[...new Set([...CATS,...ALL.map(x=>x.k)])];$('cats').innerHTML=cs.map(c=>`<option value="${esc(c)}">`).join('');
+  const cur=$('pc').value;$('pc').innerHTML='<option value="">All categories</option>'+cs.map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('')}
+
+/* ---------- dashboard ---------- */
+function drawDash(){
+  const on=ALL.filter(x=>!x.hidden).length,w=CL.filter(c=>c.kind==='whatsapp').length,cl=CL.filter(c=>c.kind==='call').length;
+  const K=[[w+cl,'enquiry taps in 30 days','hl'],[w,'WhatsApp taps'],[cl,'Call taps'],[on,'pieces on your website'],[ALL.filter(x=>x.pick&&!x.hidden).length,'showroom picks'],[ALL.filter(x=>x.hidden).length,'hidden pieces']];
+  $('kpis').innerHTML=K.map(([n,t,c])=>`<div class="kpi ${c||''}"><b>${n.toLocaleString('en-IN')}</b><span>${t}</span></div>`).join('');
+  const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-13+i);return d});
+  const per=days.map(d=>{const e=new Date(d);e.setDate(e.getDate()+1);const L=CL.filter(c=>{const t=new Date(c.created_at);return t>=d&&t<e});return[L.filter(c=>c.kind==='whatsapp').length,L.filter(c=>c.kind==='call').length]});
+  const mx=Math.max(1,...per.map(([a,b])=>a+b));
+  $('bars').innerHTML=per.map(([a,b],i)=>`<div title="${days[i].toLocaleDateString('en-IN',{day:'numeric',month:'short'})}: ${a} WhatsApp, ${b} call"><i class="c" style="height:${b/mx*100}%"></i><i class="w" style="height:${a/mx*100}%"></i></div>`).join('');
+  $('bx0').textContent=days[0].toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+  const cnt={};CL.forEach(c=>{if(c.product)cnt[c.product]=(cnt[c.product]||0)+1});
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([code,n])=>({n,x:ALL.find(x=>x.code===code||x.key===code),code}));
+  $('top5').innerHTML=top.length?top.map(({n,x,code})=>`<li><div class="th">${x?`<img src="${esc(x.img)}" alt="">`:''}</div><div><b>${esc(x?x.name:code)}</b><small>${esc(x?x.code:'')}</small></div><em>${n}</em></li>`).join(''):'<li style="display:block;color:var(--mut)">No enquiries yet. When customers tap WhatsApp or Call on a piece, it shows up here.</li>'}
+
+/* ---------- products ---------- */
+let pn=36;
+function drawProd(){
+  const t=$('ps').value.trim().toLowerCase(),c=$('pc').value,f=$('pf').value;
+  const L=ALL.filter(x=>(!c||x.k===c)&&(!t||(x.name+' '+x.code+' '+x.k).toLowerCase().includes(t))&&(f==='all'||(f==='on'&&!x.hidden)||(f==='off'&&x.hidden)||(f==='pick'&&x.pick)||(f==='price'&&x.price)||(f==='noprice'&&!x.price)||(f==='new'&&x.u)));
+  $('plist').innerHTML=L.length?L.slice(0,pn).map(x=>`<button class="pc ${x.hidden?'off':''}" data-k="${esc(x.key)}"><div class="pv"><img src="${esc(x.img)}" alt="" loading="lazy"><div class="tags">${x.hidden?'<span class="tag h">Hidden</span>':''}${x.pick?'<span class="tag p">Pick</span>':''}${x.u?'<span class="tag n">Your photo</span>':''}</div></div><small>${esc(x.code)} · ${esc(x.k)}</small><b>${esc(x.name)}</b><span class="pr ${x.price?'':'no'}">${x.price?inr(x.price):'No price · shows “Ask price”'}</span></button>`).join(''):'<div class="empty">No pieces match.</div>';
+  $('pmore').hidden=L.length<=pn;$('pmore').textContent=`Show more (${L.length-pn} more)`}
+$('ps').addEventListener('input',()=>{pn=36;drawProd()});['pc','pf'].forEach(id=>$(id).addEventListener('change',()=>{pn=36;drawProd()}));
+$('pmore').onclick=()=>{pn+=36;drawProd()};
+
+/* edit */
+let cur=null;
+const num=v=>{const n=parseInt(String(v).replace(/[^\d]/g,''),10);return Number.isFinite(n)?n:null};
+$('plist').onclick=e=>{const b=e.target.closest('.pc');if(!b)return;cur=ALL.find(x=>x.key===b.dataset.k);if(!cur)return;
+  $('dimg').innerHTML=`<img src="${esc(cur.img)}" alt="">`;$('dcode').textContent=cur.code;$('dn').value=cur.name;$('dc').value=cur.k;
+  $('dp').value=cur.price||'';$('dm').value=cur.mrp||'';$(cur.price?'dpshow':'dpask').checked=true;$('dpf').hidden=!cur.price;$('don').checked=!cur.hidden;$('dpk').checked=cur.pick;$('ddel').hidden=!cur.u;$('dreset').hidden=!cur.ov;say($('dmsg'),'');
+  $('dlg').classList.add('open');$('dn').focus()};
+const closeD=()=>$('dlg').classList.remove('open');$('dcancel').onclick=closeD;
+$('dlg').onclick=e=>{if(e.target===$('dlg'))closeD()};
+document.querySelectorAll('[name=dpm]').forEach(r=>r.onchange=()=>{$('dpf').hidden=!$('dpshow').checked;if($('dpshow').checked)$('dp').focus()});
+$('dsave').onclick=async()=>{const show=$('dpshow').checked,p=show?num($('dp').value):null,m=show?num($('dm').value):null;
+  if(show&&!p){say($('dmsg'),'Type the price, or choose "Ask price on WhatsApp".','err');$('dp').focus();return}
+  if(m&&p&&m<p){say($('dmsg'),'MRP should be higher than the price.','err');return}
+  const row={key:cur.key,name:$('dn').value.trim()===cur.oname?null:($('dn').value.trim()||null),category:$('dc').value.trim()===cur.ok?null:($('dc').value.trim()||null),price:p||null,mrp:m||null,hidden:!$('don').checked,pick:$('dpk').checked,updated_at:new Date().toISOString()};
+  $('dsave').disabled=true;say($('dmsg'),'Saving…');
+  const {error}=await sb.from('ff_products').upsert(row);$('dsave').disabled=false;
+  if(error){say($('dmsg'),error.message,'err');return}
+  OV[cur.key]=row;build();drawProd();drawDash();closeD();toast('Saved. It is live on your website.')};
+$('dreset').onclick=async()=>{const {error}=await sb.from('ff_products').delete().eq('key',cur.key);if(error){say($('dmsg'),error.message,'err');return}
+  delete OV[cur.key];build();drawProd();drawDash();closeD();toast('Back to the original name and category.')};
+$('ddel').onclick=()=>{$('ctext').textContent=`"${cur.name}" will be removed from your website for good.`;$('conf').classList.add('open')};
+$('cno').onclick=()=>$('conf').classList.remove('open');
+$('cyes').onclick=async()=>{$('conf').classList.remove('open');const p=cur.u;
+  const {error}=await sb.from('ff_photos').delete().eq('id',p.id);
+  if(!error){if(p.path)await sb.storage.from('ff-images').remove([p.path]);await sb.from('ff_products').delete().eq('key',cur.key)}
+  closeD();toast(error?error.message:'Photo deleted.');await loadAll()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('conf').classList.remove('open');closeD()}});
+
+/* ---------- shop details ---------- */
+const SK=['announcement','phone','whatsapp','email','address','days','hours'];
+$('sf').onsubmit=async e=>{e.preventDefault();
+  const wa=$('s_whatsapp').value.replace(/\D/g,'');if(wa&&wa.length<10){say($('sm'),'WhatsApp number should have at least 10 digits.','err');return}
+  $('sb').disabled=true;say($('sm'),'Saving…');
+  const rows=SK.map(k=>({key:k,value:$('s_'+k).value.trim(),updated_at:new Date().toISOString()}));
+  const {error}=await sb.from('ff_settings').upsert(rows);$('sb').disabled=false;
+  say($('sm'),error?error.message:'Saved. Your website now shows these details.',error?'err':'ok')};
+
+/* ---------- add photos ---------- */
+let Q=[];const q=$('q');
+const capNote=()=>{$('cap').textContent=`${PH.length} of ${MAXPH} photo spaces used. Photos are compressed automatically so your website stays fast and free to run.`};
+const addFiles=fs=>{const F=[...fs].filter(f=>f.type.startsWith('image/'));if(!F.length)return;
+  if(PH.length>=MAXPH){say($('um'),`All ${MAXPH} photo spaces are used. Delete old photos under Products to make room.`,'err');return}
+  if(F.length>1)say($('um'),'Only one photo at a time. We kept the first one.','err');else say($('um'),'');
+  Q=[];F.slice(0,1).forEach(f=>Q.push({id:crypto.randomUUID(),f,url:URL.createObjectURL(f),name:f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').replace(/^(IMG|WhatsApp Image|PXL|DSC).*$/i,''),cat:CATS[0],pm:'ask',price:'',mrp:'',st:'',c:''}));drawQ()};
+function drawQ(){q.innerHTML=Q.map(x=>`<div class="item" data-id="${x.id}"><div class="th"><img src="${x.url}" alt=""></div><div><input data-k="name" value="${esc(x.name)}" placeholder="Name, e.g. Royal blue L-shape sofa" aria-label="Photo name"><select data-k="cat" aria-label="Category">${CATS.map(c=>`<option ${c===x.cat?'selected':''}>${c}</option>`).join('')}</select><div class="pch" role="radiogroup" aria-label="Price on website"><label><input type="radio" name="pm" data-k="pm" value="show" ${x.pm==='show'?'checked':''}> Show price</label><label><input type="radio" name="pm" data-k="pm" value="ask" ${x.pm==='ask'?'checked':''}> Ask price on WhatsApp</label></div>${x.pm==='show'?`<div class="g2" style="margin-top:10px"><div><span class="lb">Price (₹)</span><input data-k="price" inputmode="numeric" value="${esc(x.price)}" placeholder="e.g. 45000" aria-label="Price"></div><div><span class="lb">MRP (₹, optional)</span><input data-k="mrp" inputmode="numeric" value="${esc(x.mrp)}" placeholder="Shown crossed out" aria-label="MRP"></div></div>`:''}<div class="row"><span class="st ${x.c}">${esc(x.st)}</span><button class="x" data-rm aria-label="Remove from list">×</button></div></div></div>`).join('');$('up').hidden=!Q.length;$('up').textContent='Add to website'}
+q.oninput=e=>{const it=Q.find(x=>x.id===e.target.closest('.item').dataset.id);if(it&&e.target.dataset.k)it[e.target.dataset.k]=e.target.value};
+q.onchange=e=>{if(e.target.dataset.k==='pm'){const it=Q[0];if(it){it.pm=e.target.value;drawQ();if(it.pm==='show')q.querySelector('[data-k=price]').focus()}}};
+q.onclick=e=>{if(e.target.closest('[data-rm]')){const id=e.target.closest('.item').dataset.id;Q=Q.filter(x=>x.id!==id);drawQ()}};
+$('file').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+const drop=$('drop');['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+let rbg=null;
+const loadImg=b=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(b)});
+/* small WebP (max 1200px, under 1 MB) keeps storage inside the free plan */
+async function toWebp(blob,cut){const img=await loadImg(blob);const k=Math.min(1,1200/Math.max(img.width,img.height));let w=Math.round(img.width*k),h=Math.round(img.height*k);
+  let c=document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d');x.drawImage(img,0,0,w,h);
+  if(cut){const d=x.getImageData(0,0,w,h).data;let a=w,b=h,r=0,t=0;for(let yy=0;yy<h;yy+=2)for(let xx=0;xx<w;xx+=2)if(d[(yy*w+xx)*4+3]>30){if(xx<a)a=xx;if(xx>r)r=xx;if(yy<b)b=yy;if(yy>t)t=yy}
+    if(r>a&&t>b){const p=Math.round(Math.max(r-a,t-b)*.04),cw=r-a+2*p,ch=t-b+2*p,c2=document.createElement('canvas');c2.width=cw;c2.height=ch;c2.getContext('2d').drawImage(c,a-p,b-p,cw,ch,0,0,cw,ch);c=c2}}
+  let qv=.82,out=null;do{out=await new Promise(res=>c.toBlob(res,'image/webp',qv));qv-=.12}while(out&&out.size>900*1024&&qv>.3);return out}
+$('up').onclick=async()=>{const um=$('um');const it0=Q[0];if(!it0)return;
+  if(it0.pm==='show'){const p=num(it0.price),m=num(it0.mrp);if(!p){say(um,'Type the price, or choose "Ask price on WhatsApp".','err');return}if(m&&m<p){say(um,'MRP should be higher than the price.','err');return}}
+  $('up').disabled=true;const cut=$('rb').checked;let done=0,fail=0;
+  for(const it of Q.slice()){const row=()=>q.querySelector(`[data-id="${it.id}"] .st`);const set=(t,c='')=>{it.st=t;it.c=c;const r=row();if(r){r.textContent=t;r.className='st '+c}};
+    try{let blob=it.f;
+      if(cut){set('Removing background… (first photo takes a minute)');
+        try{if(!rbg)rbg=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
+          blob=await rbg.removeBackground(it.f,{output:{format:'image/png'},progress:(k,c,t)=>{if(t)set(`Removing background… ${Math.round(c/t*100)}%`)}})}
+        catch(e){blob=it.f;set('Background could not be removed, uploading as is…')}}
+      set('Uploading…');const w=await toWebp(blob,cut&&blob!==it.f);const path=`${new Date().toISOString().slice(0,10)}/${it.id}.webp`;
+      const {error:e1}=await sb.storage.from('ff-images').upload(path,w,{contentType:'image/webp',upsert:false});if(e1)throw e1;
+      const url=sb.storage.from('ff-images').getPublicUrl(path).data.publicUrl;
+      const {data:row,error:e2}=await sb.from('ff_photos').insert({name:(it.name||'').trim()||it.cat.replace(/s$/,''),category:it.cat,image_url:url,path}).select('id').single();
+      if(e2){await sb.storage.from('ff-images').remove([path]);throw e2}
+      if(it.pm==='show'&&row){const {error:e3}=await sb.from('ff_products').upsert({key:'u'+row.id,price:num(it.price),mrp:num(it.mrp)||null,updated_at:new Date().toISOString()});if(e3)set('Added, but the price did not save. Set it under Products.','err')}
+      set('Uploaded ✓','ok');done++;Q=Q.filter(x=>x.id!==it.id);setTimeout(drawQ,900)}
+    catch(e){fail++;set('Failed: '+(e.message||'please try again'),'err')}}
+  say(um,fail?'The photo did not upload. Please try again.':'Added to your website. You can add the next photo now.',fail?'err':'ok');$('up').disabled=false;await loadAll()};
+
+show();
+}
+</script>
+</body>
+</html>
