@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
-Sitemap: https://fancyfurniture.co.in/sitemap.xml
+Sitemap: https://fancyfurniturebbsr.com/sitemap.xml
